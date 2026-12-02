@@ -35,6 +35,7 @@ def solve_part_1(input_file):
 
     max_iterations = 10 if args.INPUT == "TEST" else 1000
     for index, key in enumerate(sorted_distances):
+        G.visualize(f"day8_part1_graph_{index}.png", layout="hierarchical")
         if index >= max_iterations:
             break
 
