@@ -1,3 +1,6 @@
+from html import unescape
+import re
+
 import requests
 import os
 
@@ -48,6 +51,20 @@ class AdventOfCodeClient:
         response = self._make_request("GET", f"{day}/input")
         return response.text
     
+    def get_example_input(self, day: int) -> str:
+        """
+        Get the first code block of the puzzle page, which is usually the example.
+
+        Args:
+            day: Day number (1-25)
+
+        Returns:
+            Example data as string, empty if no code block is found
+        """
+        html = self._make_request("GET", str(day)).text
+        match = re.search(r"<pre><code>(.*?)</code></pre>", html, re.DOTALL)
+        return unescape(match.group(1)) if match else ""
+
     def submit_answer(self, day: int, level: int, answer: str) -> str:
         """
         Submit an answer for a specific day and level.

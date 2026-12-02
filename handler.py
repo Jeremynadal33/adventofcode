@@ -9,7 +9,7 @@ cli = f"python -m adventofcode{args.YEAR}.scripts.day{args.DAY} --day {args.DAY}
 
 if not os.path.exists(script_path):
     logging.warning(f"{script_path} doesnot exist yet, creating files...")
-    os.system("python commons/create_files.py")
+    os.system(f"python commons/create_files.py --year {args.YEAR} --day {args.DAY}")
 
 os.system(f"code {script_path}")
 logging.info(f"Running the following command:\n{cli}\n\n")

@@ -32,7 +32,14 @@ def create_inputs_files():
                 )
                 open(file_name, "w")
         else:
-            open(file_name, "w")
+            try:
+                client = AdventOfCodeClient(args.YEAR)
+                example = client.get_example_input(args.DAY)
+                open(file_name, "w").write(example)
+                logging.info(f"Created test file {file_name} (check it is the right example)")
+            except Exception as e:
+                logging.warning(f"Could not retrieve example for day {args.DAY}: {e}. Create an empty file instead.")
+                open(file_name, "w")
 
 
 def create_bootstrap_script():
